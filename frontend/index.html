@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STM32 Parameter Control</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>STM32 Control Panel</h1>
+
+        <div class="status-card">
+            <h2>Device Status</h2>
+            <p id="stm32-status">Connecting...</p>
+        </div>
+
+        <div class="parameters-card">
+            <h2>Parameters</h2>
+            <form id="parameter-form">
+                <div class="form-group">
+                    <label for="peak_us">Peak Duration (us)</label>
+                    <input type="number" id="peak_us" name="peak_us" data-param="peak_us">
+                </div>
+                <div class="form-group">
+                    <label for="hold_duty">Hold Duty Cycle (%)</label>
+                    <input type="number" id="hold_duty" name="hold_duty" min="0" max="100" data-param="hold_duty">
+                </div>
+                <div class="form-group">
+                    <label for="pwm_freq">PWM Frequency (Hz)</label>
+                    <input type="number" id="pwm_freq" name="pwm_freq" data-param="pwm_freq">
+                </div>
+                <div class="form-group">
+                    <label for="pulse_us">Total Pulse Duration (us)</label>
+                    <input type="number" id="pulse_us" name="pulse_us" data-param="pulse_us">
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.2/socket.io.min.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
